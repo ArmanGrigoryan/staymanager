@@ -4,7 +4,7 @@
 
 ## Links
 - Repo: https://github.com/ArmanGrigoryan/staymanager (branch `main`)
-- Live demo: (set after deploy)
+- Live demo: https://staymanager-five.vercel.app (Vercel Hobby + Neon free Postgres)
 - Demo logins (fake): `owner@staymanager.demo` (owner), `desk@staymanager.demo` (front desk), password `demo1234`
 
 ## Architecture
@@ -13,6 +13,7 @@ Same foundation as 01-13, new domain: RoomType (rate, capacity, amenities), Room
 ## Verified (actually run)
 - `npx vitest run`: 33 passed (16 rules incl. leap-year and year-end nights, weekend pricing, same-day turnover, blackout edges, cancellation fee, workflow, housekeeping, readiness; 17 integration: server-side price recomputation, weekend uplift, next-room assignment and refusal when full, same-day turnover, staff room pick, out-of-service never assigned, database exclusion constraint refuses an overlap, 8 simultaneous requests -> exactly one wins, capacity and validation, availability search with price, blackouts, free vs first-night cancellation, the full demo workflow book/block/check-in/check-out/dirty/clean/offer again, check-in timing and room state, out-of-service refused with upcoming stay, rate change affects only future bookings, calendar cells).
 - Playwright e2e locally: 7 passed (EN/NL/FR, search with party size, URL date validation, sitemap/robots/404; login guard and role limits; owner creates room type and rooms, search total equals room-page total equals booking total, overlap refused in search and on the room page, same-day turnover allowed; blackout over a stay refused, blackout blocks booking, leaving the morning it starts is fine; early cancellation free, late cancellation charges the first night; check-in, check-out making the room dirty, check-in refused on a not-ready room, housekeeping dirty -> cleaning -> inspected -> ready, then check-in works; out-of-service room not offered and not counted).
+- Playwright e2e against the production URL: 7 passed.
 - `npm run build`, `npx tsc --noEmit`, `npx eslint src prisma` clean; `node scripts/check-i18n.mjs` ok.
 - E2E steps that need "time to pass" (late cancellation) move the stay dates with SQL.
 
