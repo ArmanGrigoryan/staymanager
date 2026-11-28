@@ -63,7 +63,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <ul className="mt-3 flex flex-wrap gap-2">{AMENITIES.map((a) => <li key={a} className="rounded border border-line bg-white px-3 py-1 text-sm">{d.amenity[a]}</li>)}</ul>
         <h2 className="mt-10 text-2xl font-bold">{h.galleryTitle}</h2>
         <ul className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
-          {TILES.map((k, i) => <li key={k} className="flex h-28 items-end rounded p-2 text-sm font-semibold text-ink" style={{ background: TONES[i] }} role="img" aria-label={d.gallery[k]}>{d.gallery[k]}</li>)}
+          {TILES.map((k, i) => <li key={k} className="flex h-28 items-end rounded p-2 text-sm font-semibold text-ink" style={{ background: TONES[i] }}>{d.gallery[k]}</li>)}
         </ul>
         <p className="mt-2 text-xs text-muted">{h.galleryNote}</p>
       </section>
