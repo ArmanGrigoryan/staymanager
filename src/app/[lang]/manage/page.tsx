@@ -14,7 +14,7 @@ export default async function Manage({ params }: PageProps<"/[lang]/manage">) {
     const raw = String(formData.get("code") ?? "").trim();
     // Accept either the bare token or a pasted link ending in the token.
     const token = raw.split("/").filter(Boolean).pop() ?? "";
-    if (/^[A-Za-z0-9_-]{10,40}$/.test(token)) redirect(`/${lang}/reservation/${token}`);
+    if (/^[A-Za-z0-9_-]{10,40}$/.test(token)) redirect(`/${lang}/booking/${token}`);
   }
 
   return (

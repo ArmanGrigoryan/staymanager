@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
-/* RentHub identity: warm charcoal and burnt orange on sand. */
+/* StayManager identity: forest green and warm white. */
 :root {
-  --bg: #f7f5ef;
+  --bg: #f4f7f2;
   --surface: #ffffff;
-  --ink: #2b2a22;
-  --muted: #5f5c4d;
-  --line: #e3dccb;
-  --brass: #b9500a;
+  --ink: #1f2a22;
+  --muted: #53625a;
+  --line: #d9e3d6;
+  --brass: #2f6f4e;
   --brass-ink: #ffffff;
-  --charcoal: #2b2a22;
+  --charcoal: #1f2a22;
   --danger: #a3261c;
   --ok: #2f6b3a;
 }

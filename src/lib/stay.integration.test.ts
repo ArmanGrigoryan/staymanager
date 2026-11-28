@@ -21,8 +21,6 @@ async function hotel(rooms = 1, capacity = 2, nightly = 10000) {
   return { typeId: t.id, rooms: ids };
 }
 const stay = (typeId: string, from: number, to: number, over: Record<string, unknown> = {}) => book({ ...guest(), roomTypeId: typeId, checkIn: d(from), checkOut: d(to), ...over }, "test", T);
-/** Marks a room ready (housekeeping done) so a guest can be checked in. */
-const makeReady = (roomId: string) => db.room.update({ where: { id: roomId }, data: { housekeeping: "READY" } });
 
 beforeAll(async () => {
   await db.setting.upsert({ where: { id: 1 }, update: {}, create: { id: 1 } });
