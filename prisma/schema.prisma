@@ -1,0 +1,127 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  OWNER
+  STAFF // front desk and housekeeping
+}
+
+enum ReservationStatus {
+  CONFIRMED
+  CHECKED_IN
+  CHECKED_OUT
+  CANCELLED
+}
+
+enum Housekeeping {
+  DIRTY
+  CLEANING
+  INSPECTED
+  READY
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         Role     @default(STAFF)
+  createdAt    DateTime @default(now())
+}
+
+model RoomType {
+  id            String   @id @default(cuid())
+  slug          String   @unique
+  nameEn        String
+  nameNl        String
+  nameFr        String
+  descEn        String
+  descNl        String
+  descFr        String
+  capacity      Int
+  nightlyCents  Int
+  /// Amenity keys (wifi, breakfast, ...) translated by the dictionaries.
+  amenities     String[]
+  active        Boolean  @default(true)
+  sortOrder     Int      @default(0)
+  rooms         Room[]
+}
+
+model Room {
+  id            String        @id @default(cuid())
+  code          String        @unique
+  typeId        String
+  type          RoomType      @relation(fields: [typeId], references: [id], onDelete: Cascade)
+  housekeeping  Housekeeping  @default(READY)
+  /// An out-of-service room can never be assigned to a reservation.
+  outOfService  Boolean       @default(false)
+  oosReason     String?
+  reservations  Reservation[]
+}
+
+/// Nights inside a blackout (inclusive dates) cannot be booked, e.g. an annual closure.
+model Blackout {
+  id        String   @id @default(cuid())
+  fromDate  DateTime @db.Date
+  toDate    DateTime @db.Date
+  reason    String
+  createdAt DateTime @default(now())
+}
+
+model Guest {
+  id           String        @id @default(cuid())
+  name         String
+  email        String        @unique
+  phone        String?
+  createdAt    DateTime      @default(now())
+  reservations Reservation[]
+}
+
+/// A stay. checkIn is the first night, checkOut the departure day (not a night): a stay 10th-12th has two nights.
+model Reservation {
+  id               String            @id @default(cuid())
+  resNo            Int               @unique @default(autoincrement())
+  token            String            @unique
+  roomId           String
+  room             Room              @relation(fields: [roomId], references: [id])
+  guestId          String
+  guest            Guest             @relation(fields: [guestId], references: [id])
+  checkIn          DateTime          @db.Date
+  checkOut         DateTime          @db.Date
+  guests           Int
+  nights           Int
+  accommodationCents Int
+  taxCents         Int
+  totalCents       Int
+  firstNightCents  Int               @default(0)
+  status           ReservationStatus @default(CONFIRMED)
+  cancelFeeCents   Int               @default(0)
+  checkedInAt      DateTime?
+  checkedOutAt     DateTime?
+  locale           String            @default("en")
+  createdAt        DateTime          @default(now())
+}
+
+model Setting {
+  id             Int @id
+  weekendPct     Int @default(15) // Friday and Saturday nights cost this much more
+  taxCents       Int @default(250) // city tax per guest per night
+  cancelFreeDays Int @default(3) // free cancellation up to this many days before check-in
+  maxNights      Int @default(14)
+}
+
+model ActivityLog {
+  id        String   @id @default(cuid())
+  actor     String
+  action    String
+  entity    String
+  entityId  String?
+  detail    String?
+  createdAt DateTime @default(now())
+}
